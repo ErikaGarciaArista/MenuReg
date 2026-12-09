@@ -17,6 +17,8 @@ const USERS = [
     { user: 'Gerencia Occidente',   pass: 'GOAdmin2026' },
     { user: 'Gerencia Centro',   pass: 'GCAdmin2026' },
     { user: 'Gerencia Sureste',   pass: 'SEAdmin2026' },
+    // Solo ve los Archivos de actualización y monitoreo diario
+    { user: 'Supervisores CDMX',   pass: 'SuperCDMX2026', secciones: ['tab16'], botones: [] },
     // ↑ agrega el resto de tus 15 regiones siguiendo el mismo formato
 ];
 
@@ -34,10 +36,13 @@ const SESSION_KEY = 'muñelocos_session';
    BOTONES_PERMITIDOS: botones sueltos, identificados por su data-title
        (tal como está escrito en el index.html).
 
+   Si un usuario tiene sus propias listas `secciones` y `botones` en USERS
+   (como Supervisores CDMX), se usan esas en lugar de las generales.
+
    Las secciones del menú lateral que se queden sin ningún botón visible
    se ocultan solas.
 ------------------------------------------------------------------------- */
-const SECCIONES_PERMITIDAS = [
+const SECCIONES_PERMITIDAS_GENERAL = [
     'tab15', // PayOut (todo)
     'tab9',  // Mapa de Regiones
     'tab13', // Faltantes (Excel y Power BI)
@@ -47,7 +52,7 @@ const SECCIONES_PERMITIDAS = [
 // Para que el recordatorio diario salga una sola vez por sesión
 const DAILY_REMINDER_KEY = 'muñelocos_daily_reminder';
 
-const BOTONES_PERMITIDOS = [
+const BOTONES_PERMITIDOS_GENERAL = [
     // Estructura Operativa
     'Mapa de Regiones',
     'Rutas',
@@ -141,6 +146,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function aplicarPermisos(userName) {
         const userData = USERS.find(u => u.user === userName);
         if (userData && userData.accesoTotal) return; // Operaciones ve todo
+
+        // Permisos propios del usuario (si los tiene) o los generales
+        const SECCIONES_PERMITIDAS = (userData && userData.secciones) || SECCIONES_PERMITIDAS_GENERAL;
+        const BOTONES_PERMITIDOS   = (userData && userData.botones)   || BOTONES_PERMITIDOS_GENERAL;
 
         const permitido = (el) => {
             const seccion = el.closest('.tab-content');
