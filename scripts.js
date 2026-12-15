@@ -71,6 +71,7 @@ const BOTONES_PERMITIDOS_GENERAL = [
 
     // Indicadores
     'Visitas diarias',
+    'Ingresos diarios',
     'Asistencia en rutas',
     'Cobertura',
     'Consumo Peluche',
