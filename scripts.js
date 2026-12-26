@@ -74,6 +74,7 @@ const BOTONES_PERMITIDOS_GENERAL = [
     'Ingresos diarios',
     'Asistencia en rutas',
     // 'Cobertura',
+    'Visitas de equipos',
     'Cobertura de equipos',
     'Consumo Peluche',
     'Abasto Peluche',
